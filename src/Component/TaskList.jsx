@@ -5,9 +5,14 @@ const TaskList = ({tasks, updateTask, deleteTask}) => {
     updateTask(updatedTask, index);
   }
   return (
-    <ul>
-      {tasks.map((task, index) =>(
-        <li key={index}>
+    <ul className="task-list">
+      {tasks.length === 0 ? (
+
+<p>No tasks available. Add some tasks!</p>
+
+):(
+      tasks.map((task, index) =>(
+       <li key={index} className= {task.completed ? 'completed': ''}>
           <div>
             <span>{task.text}</span>
             <small>{task.priority} , {task.category} </small>
@@ -16,11 +21,10 @@ const TaskList = ({tasks, updateTask, deleteTask}) => {
             <button onClick={toggleComplete(index)}>
               {task.completed ? "Undo" : "completed"}
             </button>
-            <button>delete</button>
+            <button onClick={()=>deleteTask(index)}>delete</button>
           </div>
-
         </li>
-      )
+      ))
       )}
     </ul>
   )
