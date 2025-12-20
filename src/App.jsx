@@ -28,7 +28,7 @@ const App = () => {
   return (
     <div>
       <header>
-      <h1>Welcome to TaskManager</h1>
+      <h1>Welcome to TaskFlow</h1>
       <p><i>Your Friendly Task Manager</i></p>
       </header>
       <TaskForm addTask = {addTask}/>
